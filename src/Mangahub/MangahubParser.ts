@@ -11,6 +11,9 @@ import {
 import { decode as decodeHTMLEntity } from 'html-entities'
 
 const MH_CDN_THUMBS_DOMAIN = 'https://thumb.mghcdn.com'
+// Mangahub's API returns an empty image for many newer titles, and Paperback rejects empty/invalid cover URLs.
+// Fall back to this extension's own icon, hosted on GitHub Pages.
+const MH_PLACEHOLDER_COVER = 'https://wacky908.github.io/netskys-extensions/0.8-fixes/Mangahub/includes/icon.png'
 
 export const parseMangaDetails = (data: any, mangaId: string): SourceManga => {
     const titles: string[] = []
@@ -54,7 +57,7 @@ export const parseMangaDetails = (data: any, mangaId: string): SourceManga => {
         id: mangaId,
         mangaInfo: App.createMangaInfo({
             titles: titles,
-            image: data?.image ? `${MH_CDN_THUMBS_DOMAIN}/${data.image}` : '',
+            image: data?.image ? `${MH_CDN_THUMBS_DOMAIN}/${data.image}` : MH_PLACEHOLDER_COVER,
             status: status,
             author: author == '' ? '' : author,
             artist: artist == '' ? '' : artist,
@@ -145,7 +148,7 @@ export const parseHomeSections = (data: any, sectionCallback: (section: HomeSect
         for (const manga of section.data) {
             const title = manga.title
             const id = manga.slug
-            const image = manga?.image ? `${MH_CDN_THUMBS_DOMAIN}/${manga.image}` : '*'
+            const image = manga?.image ? `${MH_CDN_THUMBS_DOMAIN}/${manga.image}` : MH_PLACEHOLDER_COVER
             const subtitle = manga?.latestChapter ? 'Chapter ' + manga.latestChapter : ''
 
             if (!id || !title || collectedIds.includes(manga.id)) continue
@@ -186,7 +189,7 @@ export const parseViewMore = (homepageSectionId: string, data: any): PartialSour
     for (const manga of mangaData) {
         const title = manga.title ?? ''
         const id = manga.slug ?? ''
-        const image = manga?.image ? `${MH_CDN_THUMBS_DOMAIN}/${manga.image}` : ''
+        const image = manga?.image ? `${MH_CDN_THUMBS_DOMAIN}/${manga.image}` : MH_PLACEHOLDER_COVER
         const subtitle = manga?.latestChapter ? 'Chapter ' + manga.latestChapter : ''
 
         if (!id || !title || collectedIds.includes(manga.id)) continue
@@ -208,7 +211,7 @@ export const parseSearch = (data: any): PartialSourceManga[] => {
     for (const manga of data.data.search.rows) {
         const title = manga.title ?? ''
         const id = manga.slug ?? ''
-        const image = manga?.image ? `${MH_CDN_THUMBS_DOMAIN}/${manga.image}` : ''
+        const image = manga?.image ? `${MH_CDN_THUMBS_DOMAIN}/${manga.image}` : MH_PLACEHOLDER_COVER
         const subtitle = manga?.latestChapter ? 'Chapter ' + manga.latestChapter : ''
 
         if (!id || !title || collectedIds.includes(manga.id)) continue
