@@ -15715,7 +15715,7 @@ var _Sources = (() => {
     for (const manga of $2("div.item", "div#hot_book").toArray()) {
       const title = $2(".title", manga).text().trim();
       const id = $2("a", manga).attr("href")?.split("/").pop() ?? "";
-      const image = $2("img", manga).attr("data-src") ?? "";
+      const image = $2("img", manga).attr("lazy-src") ?? $2("img", manga).attr("data-src") ?? "";
       const subtitle = $2(".chapter", manga).first().text().trim();
       if (!id || !title) continue;
       hotManga.push(App.createPartialSourceManga({
@@ -15804,7 +15804,7 @@ var _Sources = (() => {
   // src/MangaKatana/MangaKatana.ts
   var MK_DOMAIN = "https://mangakatana.com";
   var MangaKatanaInfo = {
-    version: "3.0.3",
+    version: "3.0.4",
     name: "MangaKatana",
     icon: "icon.png",
     author: "Netsky",

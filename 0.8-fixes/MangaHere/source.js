@@ -15416,6 +15416,7 @@ var _Sources = (() => {
 
   // src/MangaHere/MangaHereParser.ts
   var import_types2 = __toESM(require_lib());
+  var toHttps = (url2) => url2.replace(/^(https?:)?\/\//, "https://");
   var parseMangaDetails = ($3, mangaId2) => {
     const section = $3(".detail-info");
     const title = $3("span.detail-info-right-title-font", section).text().trim();
@@ -15447,7 +15448,7 @@ var _Sources = (() => {
       id: mangaId2,
       mangaInfo: App.createMangaInfo({
         titles: [title],
-        image,
+        image: toHttps(image),
         status,
         author,
         artist: author,
@@ -15595,7 +15596,7 @@ var _Sources = (() => {
         const subtitle = $3(".manga-list-1-item-subtitle", manga).text().trim();
         if (!id || !title || collectedIds.includes(id)) continue;
         mangaArray.push(App.createPartialSourceManga({
-          image,
+          image: toHttps(image),
           title,
           mangaId: id,
           subtitle
@@ -15619,7 +15620,7 @@ var _Sources = (() => {
       const subtitle = $3("ul.manga-list-4-item-part > li", manga).first().text().trim();
       if (!id || !title || collectedIds.includes(id)) continue;
       latestManga.push(App.createPartialSourceManga({
-        image,
+        image: toHttps(image),
         title,
         mangaId: id,
         subtitle
@@ -15639,7 +15640,7 @@ var _Sources = (() => {
       const subtitle = $3("a", $3("p.manga-list-4-item-tip", manga).get(1)).text();
       if (!id || !title || collectedIds.includes(id)) continue;
       mangaItems.push(App.createPartialSourceManga({
-        image,
+        image: toHttps(image),
         title,
         mangaId: id,
         subtitle
@@ -15659,7 +15660,7 @@ var _Sources = (() => {
         const subtitle = $3("ul.manga-list-4-item-part > li", manga).first().text().trim();
         if (!id || !title || collectedIds.includes(id)) continue;
         mangaItems.push(App.createPartialSourceManga({
-          image,
+          image: toHttps(image),
           title,
           mangaId: id,
           subtitle
@@ -15675,7 +15676,7 @@ var _Sources = (() => {
       const subtitle = $3("p.manga-list-1-item-subtitle", manga).text().trim();
       if (!id || !title || collectedIds.includes(id)) continue;
       mangaItems.push(App.createPartialSourceManga({
-        image,
+        image: toHttps(image),
         title,
         mangaId: id,
         subtitle
@@ -15772,7 +15773,7 @@ var _Sources = (() => {
   // src/MangaHere/MangaHere.ts
   var MH_DOMAIN = "https://www.mangahere.cc";
   var MangaHereInfo = {
-    version: "3.0.6",
+    version: "3.0.7",
     name: "MangaHere",
     icon: "icon.png",
     author: "Netsky",
