@@ -181,7 +181,8 @@ export const parseHomeSections = ($: CheerioAPI, sectionCallback: (section: Home
     for (const manga of $('div.item', 'div#hot_book').toArray()) {
         const title: string = $('.title', manga).text().trim()
         const id = $('a', manga).attr('href')?.split('/').pop() ?? ''
-        const image = $('img', manga).attr('data-src') ?? ''
+        // The site moved lazy-loaded covers from data-src to lazy-src
+        const image = $('img', manga).attr('lazy-src') ?? $('img', manga).attr('data-src') ?? ''
         const subtitle: string = $('.chapter', manga).first().text().trim()
 
         if (!id || !title) continue

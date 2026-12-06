@@ -11,6 +11,9 @@ import {
 
 import { CheerioAPI } from 'cheerio'
 
+// The site serves cover URLs as http:// (or protocol-relative //), which iOS App Transport Security blocks.
+const toHttps = (url: string): string => url.replace(/^(https?:)?\/\//, 'https://')
+
 export const parseMangaDetails = ($: CheerioAPI, mangaId: string): SourceManga => {
     const section = $('.detail-info')
 
@@ -47,7 +50,7 @@ export const parseMangaDetails = ($: CheerioAPI, mangaId: string): SourceManga =
         id: mangaId,
         mangaInfo: App.createMangaInfo({
             titles: [title],
-            image: image,
+            image: toHttps(image),
             rating: Number(rating),
             status: status,
             author: author,
@@ -229,7 +232,7 @@ export const parseHomeSections = ($: CheerioAPI, sectionCallback: (section: Home
 
             if (!id || !title || collectedIds.includes(id)) continue
             mangaArray.push(App.createPartialSourceManga({
-                image: image,
+                image: toHttps(image),
                 title: title,
                 mangaId: id,
                 subtitle: subtitle
@@ -257,7 +260,7 @@ export const parseHomeSections = ($: CheerioAPI, sectionCallback: (section: Home
 
         if (!id || !title || collectedIds.includes(id)) continue
         latestManga.push(App.createPartialSourceManga({
-            image: image,
+            image: toHttps(image),
             title: title,
             mangaId: id,
             subtitle: subtitle
@@ -280,7 +283,7 @@ export const parseSearch = ($: CheerioAPI): PartialSourceManga[] => {
 
         if (!id || !title || collectedIds.includes(id)) continue
         mangaItems.push(App.createPartialSourceManga({
-            image: image,
+            image: toHttps(image),
             title: title,
             mangaId: id,
             subtitle: subtitle
@@ -303,7 +306,7 @@ export const parseViewMore = ($: CheerioAPI, homepageSectionId: string): Partial
 
             if (!id || !title || collectedIds.includes(id)) continue
             mangaItems.push(App.createPartialSourceManga({
-                image: image,
+                image: toHttps(image),
                 title: title,
                 mangaId: id,
                 subtitle: subtitle
@@ -321,7 +324,7 @@ export const parseViewMore = ($: CheerioAPI, homepageSectionId: string): Partial
 
         if (!id || !title || collectedIds.includes(id)) continue
         mangaItems.push(App.createPartialSourceManga({
-            image: image,
+            image: toHttps(image),
             title: title,
             mangaId: id,
             subtitle: subtitle
